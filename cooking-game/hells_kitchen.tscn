@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://boua1g8xjxe04"]
+
+[ext_resource type="Texture2D" uid="uid://bcbh2ncegq8gb" path="res://backgrounds/work-station.png" id="1_w2o7o"]
+[ext_resource type="Texture2D" uid="uid://d2s0cn5falp6i" path="res://backgrounds/tiles-background.png" id="2_s3ok0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a0lra"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4gycc"]
+bg_color = Color(0.6610227, 0.5055697, 0.90696126, 0.50980395)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.759356, 0.77008414, 0.9418158, 1)
+border_blend = true
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_owjks"]
+bg_color = Color(0.6627451, 0.5058824, 0.90588236, 0.50980395)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.78989977, 0.7779728, 0.957153, 1)
+border_blend = true
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="main" type="Node2D" unique_id=41430859]
+
+[node name="station" type="TextureRect" parent="." unique_id=1858632760]
+custom_minimum_size = Vector2(1024, 512)
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("1_w2o7o")
+expand_mode = 1
+
+[node name="TrashButton" type="Button" parent="." unique_id=1133346447]
+offset_left = 10.0
+offset_top = 463.0
+offset_right = 69.0
+offset_bottom = 494.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_a0lra")
+text = "TRASH"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=649505041]
+layer = -2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=613928003]
+custom_minimum_size = Vector2(1024, 512)
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_s3ok0")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1068961977]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -124.5
+offset_right = 124.5
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="balance" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=1268829412]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_4gycc")
+text = "Balance: $2"
+
+[node name="burgers_sold" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=761114750]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_owjks")
+text = "Total burgers sold: 3"
+
+[node name="IngredientsLayer" type="Node2D" parent="." unique_id=238582215]
+
+[node name="TomatoButton" type="Button" parent="IngredientsLayer" unique_id=1332106147]
+offset_left = 1.0
+offset_top = 334.0
+offset_right = 119.0
+offset_bottom = 409.0
+
+[node name="LettuceButton" type="Button" parent="IngredientsLayer" unique_id=2129694807]
+offset_left = 139.0
+offset_top = 333.0
+offset_right = 261.0
+offset_bottom = 410.0
+
+[node name="MeatButton" type="Button" parent="IngredientsLayer" unique_id=633752142]
+offset_left = 296.0
+offset_top = 335.0
+offset_right = 418.0
+offset_bottom = 412.0
+
+[node name="CheeseButton" type="Button" parent="IngredientsLayer" unique_id=1272222324]
+offset_left = 443.0
+offset_top = 338.0
+offset_right = 565.0
+offset_bottom = 415.0
+
+[node name="BunButton" type="Button" parent="IngredientsLayer" unique_id=1545844594]
+offset_left = 577.0
+offset_top = 333.0
+offset_right = 687.0
+offset_bottom = 404.0
