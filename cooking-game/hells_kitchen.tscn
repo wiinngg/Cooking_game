@@ -3,8 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://bcbh2ncegq8gb" path="res://backgrounds/work-station.png" id="1_w2o7o"]
 [ext_resource type="Script" uid="uid://cx4vvqae5p1mp" path="res://hells_kitchen.gd" id="1_ygcwh"]
 [ext_resource type="Texture2D" uid="uid://d2s0cn5falp6i" path="res://backgrounds/tiles-background.png" id="2_s3ok0"]
-[ext_resource type="Texture2D" uid="uid://d1cj7a6l4tbch" path="res://ingredients/cooker_burned_meat.png" id="4_ngnbv"]
+[ext_resource type="Script" uid="uid://btxl1uxa2jlt1" path="res://plate.gd" id="4_ngnbv"]
 [ext_resource type="Texture2D" uid="uid://c53vqtns1tkw4" path="res://ingredients/cola.png" id="5_0s8q3"]
+[ext_resource type="Script" uid="uid://d0e8ntmj0sbhn" path="res://cooker.gd" id="5_ajt5o"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a0lra"]
 
@@ -78,6 +79,7 @@ corner_radius_bottom_left = 6
 
 [node name="Main" type="Node2D" unique_id=41430859]
 script = ExtResource("1_ygcwh")
+metadata/_edit_vertical_guides_ = [-218.0]
 
 [node name="station" type="TextureRect" parent="." unique_id=1858632760]
 custom_minimum_size = Vector2(1024, 512)
@@ -224,6 +226,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_5ahbj")
 
 [node name="Plate" type="Node2D" parent="." unique_id=1833108812]
 position = Vector2(484, 286)
+script = ExtResource("4_ngnbv")
 
 [node name="burger" type="Node2D" parent="Plate" unique_id=1017635394]
 
@@ -246,10 +249,10 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_qt021")
 
 [node name="Cooker" type="Node2D" parent="." unique_id=448179098]
 position = Vector2(837, 316)
+script = ExtResource("5_ajt5o")
 
 [node name="MeatTexture" type="Sprite2D" parent="Cooker" unique_id=681044048]
 scale = Vector2(0.4, 0.4)
-texture = ExtResource("4_ngnbv")
 
 [node name="CookerButtom" type="Button" parent="Cooker" unique_id=2086131464]
 offset_left = -114.0

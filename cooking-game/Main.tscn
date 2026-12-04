@@ -1,0 +1,325 @@
+[gd_scene format=3 uid="uid://bnut7foxgxjar"]
+
+[ext_resource type="Script" uid="uid://cx4vvqae5p1mp" path="res://hells_kitchen.gd" id="1_3dxm6"]
+[ext_resource type="Texture2D" uid="uid://bcbh2ncegq8gb" path="res://backgrounds/work-station.png" id="2_lgr22"]
+[ext_resource type="Texture2D" uid="uid://d2s0cn5falp6i" path="res://backgrounds/tiles-background.png" id="3_trn2v"]
+[ext_resource type="Script" uid="uid://btxl1uxa2jlt1" path="res://plate.gd" id="4_03owx"]
+[ext_resource type="Script" uid="uid://d0e8ntmj0sbhn" path="res://cooker.gd" id="5_wkp8b"]
+[ext_resource type="Texture2D" uid="uid://c53vqtns1tkw4" path="res://ingredients/cola.png" id="6_20pc6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a0lra"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4gycc"]
+bg_color = Color(0.6610227, 0.5055697, 0.90696126, 0.50980395)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.759356, 0.77008414, 0.9418158, 1)
+border_blend = true
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_owjks"]
+bg_color = Color(0.6627451, 0.5058824, 0.90588236, 0.50980395)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.78989977, 0.7779728, 0.957153, 1)
+border_blend = true
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4gycc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_owjks"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1p8mc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nb2dg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5ahbj"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qt021"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o7ha3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ogbnp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qt021"]
+bg_color = Color(0.27570155, 0.3178122, 0.28921214, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.004536446, 0.0045364494, 0.0045364397, 1)
+border_blend = true
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1p8mc"]
+bg_color = Color(0.32156864, 0.7529412, 0.14117648, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.086629234, 0.08662928, 0.086629175, 1)
+border_blend = true
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Main" type="Node2D" unique_id=41430859]
+script = ExtResource("1_3dxm6")
+metadata/_edit_vertical_guides_ = [-218.0]
+
+[node name="station" type="TextureRect" parent="." unique_id=1858632760]
+custom_minimum_size = Vector2(1024, 512)
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("2_lgr22")
+expand_mode = 1
+
+[node name="TrashButton" type="Button" parent="." unique_id=1133346447]
+offset_left = 10.0
+offset_top = 463.0
+offset_right = 69.0
+offset_bottom = 494.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_a0lra")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_a0lra")
+text = "TRASH"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=649505041]
+layer = -2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=613928003]
+custom_minimum_size = Vector2(1024, 512)
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_trn2v")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1068961977]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -124.5
+offset_right = 124.5
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="balance" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=1268829412]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_4gycc")
+text = "Balance: $2"
+
+[node name="burgers_sold" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=761114750]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_owjks")
+text = "Total burgers sold: 3"
+
+[node name="IngredientsLayer" type="Node2D" parent="." unique_id=238582215]
+
+[node name="TomatoButton" type="Button" parent="IngredientsLayer" unique_id=1332106147]
+offset_left = 1.0
+offset_top = 334.0
+offset_right = 119.0
+offset_bottom = 409.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4gycc")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_4gycc")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_4gycc")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_4gycc")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4gycc")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_4gycc")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_4gycc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_4gycc")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4gycc")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_4gycc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4gycc")
+
+[node name="LettuceButton" type="Button" parent="IngredientsLayer" unique_id=2129694807]
+offset_left = 139.0
+offset_top = 333.0
+offset_right = 261.0
+offset_bottom = 410.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_owjks")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_owjks")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_owjks")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_owjks")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_owjks")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_owjks")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_owjks")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_owjks")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_owjks")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_owjks")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_owjks")
+
+[node name="MeatButton" type="Button" parent="IngredientsLayer" unique_id=633752142]
+offset_left = 296.0
+offset_top = 335.0
+offset_right = 418.0
+offset_bottom = 412.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1p8mc")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_1p8mc")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1p8mc")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_1p8mc")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1p8mc")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_1p8mc")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_1p8mc")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_1p8mc")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_1p8mc")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_1p8mc")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1p8mc")
+
+[node name="CheeseButton" type="Button" parent="IngredientsLayer" unique_id=1272222324]
+offset_left = 443.0
+offset_top = 338.0
+offset_right = 565.0
+offset_bottom = 415.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_nb2dg")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_nb2dg")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_nb2dg")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_nb2dg")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_nb2dg")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_nb2dg")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_nb2dg")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_nb2dg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_nb2dg")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_nb2dg")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_nb2dg")
+
+[node name="BunButton" type="Button" parent="IngredientsLayer" unique_id=1545844594]
+offset_left = 577.0
+offset_top = 333.0
+offset_right = 687.0
+offset_bottom = 404.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5ahbj")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_5ahbj")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5ahbj")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_5ahbj")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_5ahbj")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_5ahbj")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_5ahbj")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_5ahbj")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_5ahbj")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_5ahbj")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5ahbj")
+
+[node name="Plate" type="Node2D" parent="." unique_id=1833108812]
+position = Vector2(484, 286)
+script = ExtResource("4_03owx")
+
+[node name="burger" type="Node2D" parent="Plate" unique_id=1017635394]
+
+[node name="PlateButton" type="Button" parent="Plate" unique_id=2015349947]
+offset_left = -105.0
+offset_top = -41.0
+offset_right = 101.0
+offset_bottom = 39.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_qt021")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_qt021")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_qt021")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_qt021")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_qt021")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_qt021")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_qt021")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_qt021")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_qt021")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_qt021")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qt021")
+
+[node name="Cooker" type="Node2D" parent="." unique_id=448179098]
+position = Vector2(837, 316)
+script = ExtResource("5_wkp8b")
+
+[node name="MeatTexture" type="Sprite2D" parent="Cooker" unique_id=681044048]
+scale = Vector2(0.4, 0.4)
+
+[node name="CookerButtom" type="Button" parent="Cooker" unique_id=2086131464]
+offset_left = -114.0
+offset_top = -36.0
+offset_right = 115.0
+offset_bottom = 48.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_o7ha3")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_o7ha3")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_o7ha3")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_o7ha3")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_o7ha3")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_o7ha3")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_o7ha3")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_o7ha3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_o7ha3")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_o7ha3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_o7ha3")
+
+[node name="ColaMachine" type="Node2D" parent="." unique_id=478560689]
+position = Vector2(116, 221)
+
+[node name="Cola" type="Sprite2D" parent="ColaMachine" unique_id=1808121782]
+position = Vector2(-2.3841858e-07, 8.999999)
+scale = Vector2(0.615, 0.615)
+texture = ExtResource("6_20pc6")
+
+[node name="MachineButton" type="Button" parent="ColaMachine" unique_id=1687175897]
+offset_left = -106.0
+offset_top = -152.0
+offset_right = 104.0
+offset_bottom = 81.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ogbnp")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_ogbnp")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ogbnp")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_ogbnp")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ogbnp")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_ogbnp")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_ogbnp")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_ogbnp")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ogbnp")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_ogbnp")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ogbnp")
+
+[node name="ProgressBar" type="ProgressBar" parent="ColaMachine" unique_id=172467858]
+offset_left = -114.0
+offset_top = -174.0
+offset_right = 116.0
+offset_bottom = -166.0
+theme_override_styles/background = SubResource("StyleBoxFlat_qt021")
+theme_override_styles/fill = SubResource("StyleBoxFlat_1p8mc")
+show_percentage = false
+
+[node name="ClientsManager" type="Node2D" parent="." unique_id=1078424615]
+position = Vector2(979, 212)
+
+[node name="SpawnTimer" type="Timer" parent="ClientsManager" unique_id=1223597901]
+wait_time = 10.0
+autostart = true
+
+[node name="Position1" type="Node2D" parent="ClientsManager" unique_id=25365674]
+position = Vector2(-164, -10)
+
+[node name="Position2" type="Node2D" parent="ClientsManager" unique_id=1529551321]
+position = Vector2(-322, -10)
+
+[node name="Position3" type="Node2D" parent="ClientsManager" unique_id=2106408936]
+position = Vector2(-460, -10)
+
+[node name="Position4" type="Node2D" parent="ClientsManager" unique_id=2125195166]
+position = Vector2(-611, -10)

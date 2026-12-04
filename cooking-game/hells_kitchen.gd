@@ -24,3 +24,62 @@ func on_ingredient_pressed(name: String):
 			cooker.start_cooking()
 		return
 	plate.add_ingredient(name)
+	
+func on_cooker_pressed():
+	if cooker.burned:
+		cooker.reset()
+		return
+	if cooker.cooked and not plate.top_bund_added and plate.bottom_bun_added:
+		on_ingredient_pressed('cooked_meat')
+		cooker.reset()
+		
+func reset_plate() -> void:
+	if $Plate/burger.get_child_count() > 0:
+		for i in $Plate/burger.get_children():
+			i.queue_free()
+	plate.stack = []
+	plate.botton_bun_added = false
+	plate.meat_added = false
+	plate.top_bun_added = false
+	plate.top_bun_added = false
+	plate.has_cheese = false
+	plate.plate_name = 'none'
+	plate.meat_counter = 0
+	
+func _on_plate_button_pressed() -> void:
+	if item_held == 'none':
+		item_held = $Plate.plate_name
+		
+func append_balance(type):
+	if type == 'cola':
+		balance += 2.99
+	elif type == 'humburger':
+		balance += 5.99
+	elif type == 'cheese_burger':
+		balance += 9.99
+	elif type == 'double_cheese_burger':
+		balance += 14.99
+	elif type == 'double_meat_burger':
+		balance += 13.99
+	if not type == 'cola':
+		total_burgers_sold += 1
+	$CanvasLayer/HBoxContainer/burgers_sold.text = ' Total burgers sold: ' + str(total_burgers_sold) + " "
+	$CanvasLayer/HBoxContainer/balance.text = ' Balnce: ' + str(balance) + "$ "
+	save_settings()
+	
+func remove_balance(type):
+	if type == 'cola': 
+		balance -= 0.99
+	elif type == 'humburger' or type == 'double_meat_burger':
+		balance -= 1.99
+	elif type == 'double_cheese_burger' or type == 'double_meat_burger':
+		balance -= 2.99
+	$CanvasLayer/HBoxContainer/balance.text = 'Balance: ' + str(balance) + "$ "
+	save_setting()
+	
+
+	 
+	
+	
+		
+		 
