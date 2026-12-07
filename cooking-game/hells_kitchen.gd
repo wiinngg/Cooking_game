@@ -65,7 +65,7 @@ func append_balance(type):
 		total_burgers_sold += 1
 	$CanvasLayer/HBoxContainer/burgers_sold.text = ' Total burgers sold: ' + str(total_burgers_sold) + " "
 	$CanvasLayer/HBoxContainer/balance.text = ' Balnce: ' + str(balance) + "$ "
-	save_settings()
+	save_setting()
 	
 func remove_balance(type):
 	if type == 'cola': 
@@ -77,8 +77,42 @@ func remove_balance(type):
 	$CanvasLayer/HBoxContainer/balance.text = 'Balance: ' + str(balance) + "$ "
 	save_setting()
 	
-
-	 
+func trash_button() -> void:
+	if not item_held == 'cola' and not item_held == 'none':
+		reset_plate()
+	item_held = 'none'
+	
+	
+var _loaded = false
+var _save_path = 'user://burger.ingredients'
+func _enter_tree():
+	if _loaded:
+		printerr("Error: Settings is an Autoload singleton and it shoudn't be instanced elsewhere. ")
+		printerr("Please delete the instance at: " + String(get_path()))
+	else:
+		_loaded = true
+		
+	if FileAccess.file_exists(_save_path):
+		var file = FileAccess.open(_save_path, FileAccess.READ)
+		var data = file.get_var()
+		if data == null: return
+		if "balance" in data:
+			balance = data["balance"]
+		if "total_burgers_sold" in data:
+			total_burgers_sold = data["total_burgers_sold"]
+		file.close()
+	else:
+		save_setting()
+		
+func save_setting():
+	var file = FileAccess.open(_save_path,FileAccess.WRITE)
+	var data = {
+		"balance": balance,
+		'total_burgers_sold': total_burgers_sold,
+	}
+	file.store_var(data)
+	file.close()
+	
 	
 	
 		

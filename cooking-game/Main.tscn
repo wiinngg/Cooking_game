@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://btxl1uxa2jlt1" path="res://plate.gd" id="4_03owx"]
 [ext_resource type="Script" uid="uid://d0e8ntmj0sbhn" path="res://cooker.gd" id="5_wkp8b"]
 [ext_resource type="Texture2D" uid="uid://c53vqtns1tkw4" path="res://ingredients/cola.png" id="6_20pc6"]
+[ext_resource type="Script" uid="uid://bsnmruts2hucm" path="res://cola_machine.gd" id="6_lgr22"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a0lra"]
 
@@ -273,6 +274,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_o7ha3")
 
 [node name="ColaMachine" type="Node2D" parent="." unique_id=478560689]
 position = Vector2(116, 221)
+script = ExtResource("6_lgr22")
 
 [node name="Cola" type="Sprite2D" parent="ColaMachine" unique_id=1808121782]
 position = Vector2(-2.3841858e-07, 8.999999)

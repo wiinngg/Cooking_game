@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cu2pnfg5fkqlf"]
+
+[node name="client" type="Node2D" unique_id=1970502319]
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1023213193]
+offset_right = 40.0
+offset_bottom = 40.0
