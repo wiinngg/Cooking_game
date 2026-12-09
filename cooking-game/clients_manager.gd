@@ -19,7 +19,11 @@ func _on_spawn_timer_timeout() -> void:
 			positions[index].add_child(client)
 			positions_occupied.append(i)
 			i = 10
-			i += 1
+		i += 1
 			
 func pick_random_order():
-	var orders = ["cola", "cola", "cola", "humburger", "humburger", "cheeseburger"]
+	var orders = ["cola", "cola", "cola", "humburger", "humburger", "humburger", "cheeseburger", 'double_cheese_burger', 'double_meat_burger']
+	return orders[randi_range(0, orders.size() -1 )]
+	
+func free_spot(index: int):
+	positions_occupied.erase(index)

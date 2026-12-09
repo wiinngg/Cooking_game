@@ -1,7 +1,72 @@
 [gd_scene format=3 uid="uid://cu2pnfg5fkqlf"]
 
+[ext_resource type="Script" uid="uid://b3c3cpk1th4ri" path="res://client.gd" id="1_vsqxe"]
+[ext_resource type="Texture2D" uid="uid://s3ku7bwhv1xq" path="res://backgrounds/client1.png" id="2_1drpi"]
+[ext_resource type="StyleBox" uid="uid://bqph7ax6pwojc" path="res://resources/client-progress-bar-normal.tres" id="3_1drpi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jjheo"]
+bg_color = Color(0.6156863, 0.6, 0.54509807, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.44705883, 0.40784314, 0.3529412, 1)
+border_blend = true
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qt021"]
+bg_color = Color(0.16745102, 0.16745105, 0.16745093, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.004536446, 0.0045364494, 0.0045364397, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 20
+
 [node name="client" type="Node2D" unique_id=1970502319]
+script = ExtResource("1_vsqxe")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=1023213193]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = -101.0
+offset_top = -107.0
+offset_right = 101.0
+offset_bottom = 97.0
+texture_normal = ExtResource("2_1drpi")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TextureButton" unique_id=1682553170]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.52500004
+anchor_right = 0.5
+anchor_bottom = 0.52500004
+offset_left = -92.0
+offset_top = -141.1
+offset_right = 83.0
+offset_bottom = -87.100006
+alignment = 1
+
+[node name="Label" type="Label" parent="TextureButton/VBoxContainer" unique_id=1903163649]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_jjheo")
+text = "..."
+
+[node name="ProgressBar" type="ProgressBar" parent="TextureButton/VBoxContainer" unique_id=1463535552]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_qt021")
+theme_override_styles/fill = ExtResource("3_1drpi")
+show_percentage = false
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

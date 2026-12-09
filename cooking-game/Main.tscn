@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://d0e8ntmj0sbhn" path="res://cooker.gd" id="5_wkp8b"]
 [ext_resource type="Texture2D" uid="uid://c53vqtns1tkw4" path="res://ingredients/cola.png" id="6_20pc6"]
 [ext_resource type="Script" uid="uid://bsnmruts2hucm" path="res://cola_machine.gd" id="6_lgr22"]
+[ext_resource type="Script" uid="uid://cn6wsyuefjgkp" path="res://clients_manager.gd" id="8_trn2v"]
+[ext_resource type="PackedScene" uid="uid://cu2pnfg5fkqlf" path="res://client.tscn" id="9_03owx"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a0lra"]
 
@@ -309,6 +311,8 @@ show_percentage = false
 
 [node name="ClientsManager" type="Node2D" parent="." unique_id=1078424615]
 position = Vector2(979, 212)
+script = ExtResource("8_trn2v")
+client_scene = ExtResource("9_03owx")
 
 [node name="SpawnTimer" type="Timer" parent="ClientsManager" unique_id=1223597901]
 wait_time = 10.0
@@ -325,3 +329,5 @@ position = Vector2(-460, -10)
 
 [node name="Position4" type="Node2D" parent="ClientsManager" unique_id=2125195166]
 position = Vector2(-611, -10)
+
+[connection signal="timeout" from="ClientsManager/SpawnTimer" to="ClientsManager" method="_on_spawn_timer_timeout"]
