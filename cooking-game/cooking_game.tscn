@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://ce6jkbue6ghb2"]
-
-[ext_resource type="Script" uid="uid://dfmmeh6m1gbwn" path="res://cooking_game.gd" id="1_v16bl"]
-
-[node name="Node3D" type="Node3D" unique_id=619936915]
-visible = false
-script = ExtResource("1_v16bl")

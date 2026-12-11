@@ -3,7 +3,7 @@ extends Node2D
 @export var spacing := -5
 
 var stack := []
-var botton_bun_added := false
+var bottom_bun_added := false
 var meat_added := false
 var top_bun_added := false
 
@@ -13,12 +13,12 @@ var plate_name = ''
 
 func add_ingredient(type:String):
 	if top_bun_added: return
-	if not botton_bun_added and not type == 'bun':
+	if not bottom_bun_added and not type == 'bun':
 		return
 	if type == 'bun':
-		if botton_bun_added == false:
-			botton_bun_added = true
-			type = 'botton_bun'
+		if bottom_bun_added == false:
+			bottom_bun_added = true
+			type = 'bottom_bun'
 		else:
 			type = 'top_bun'
 			top_bun_added = true
@@ -31,7 +31,7 @@ func add_ingredient(type:String):
 	sprite.texture = texture
 	sprite.scale = Vector2(2.8, 2.8)
 	sprite.position = Vector2(0, spacing * stack.size())
-	$burger.added_child(sprite)
+	$burger.add_child(sprite)
 	stack.append(sprite)
 	
 func get_burger_name(type):

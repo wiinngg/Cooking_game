@@ -22,7 +22,7 @@ func _on_spawn_timer_timeout() -> void:
 		i += 1
 			
 func pick_random_order():
-	var orders = ["cola", "cola", "cola", "humburger", "humburger", "humburger", "cheeseburger", 'double_cheese_burger', 'double_meat_burger']
+	var orders = ["cola", "cola", "cola", "hamburger", "hamburger", "hamburger", "cheese_burger", 'double_cheese_burger', 'double_meat_burger']
 	return orders[randi_range(0, orders.size() -1 )]
 	
 func free_spot(index: int):

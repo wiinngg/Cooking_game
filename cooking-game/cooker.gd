@@ -19,12 +19,16 @@ func start_cooking():
 	cooked = false
 	burned = false
 	await get_tree().create_timer(cook_time).timeout
+	cooked = true 
+	$Meat.texture = cooked_texture 
+	meat_cooked.emit() 
+	await get_tree().create_timer(cook_time).timeout
 	if is_busy == true and cooked == true:
-		$Meat.Texture = burned_texture
+		$Meat.texture = burned_texture
 		burned = true
 		
 func reset():
-	$Meat.Texture = null
+	$Meat.texture = null
 	is_busy = false
 	cooked = false 
 	burned = false

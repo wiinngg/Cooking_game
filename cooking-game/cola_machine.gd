@@ -7,21 +7,20 @@ var fill_time := 6.0
 var drink_cup_texture = preload("res://ingredients/cola.png")
 
 func _ready() -> void:
-	$MachineButton.pressed.connected(func(): on_cola_machine_pressed())
+	$MachineButton.pressed.connect(func(): on_cola_machine_pressed())
 	
 func on_cola_machine_pressed():
 	if filled:
 		if get_parent().item_held == 'none':
 			is_busy = false
 			filled = false
-			$cola.texture = null
+			$Cola.texture = null
 			$ProgressBar.value = 0
 			get_parent().item_held = 'cola'
 			return
 	if is_busy:
 		return
 	$Cola.texture = drink_cup_texture
-	$Colafilling.play()
 	is_busy = true
 	filled = false
 	$ProgressBar.value = 0

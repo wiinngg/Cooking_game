@@ -115,8 +115,8 @@ layer = -2
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=613928003]
 custom_minimum_size = Vector2(1024, 512)
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 1024.0
+offset_bottom = 512.0
 texture = ExtResource("3_trn2v")
 expand_mode = 1
 stretch_mode = 1
@@ -254,7 +254,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_qt021")
 position = Vector2(837, 316)
 script = ExtResource("5_wkp8b")
 
-[node name="MeatTexture" type="Sprite2D" parent="Cooker" unique_id=681044048]
+[node name="Meat" type="Sprite2D" parent="Cooker" unique_id=681044048]
 scale = Vector2(0.4, 0.4)
 
 [node name="CookerButtom" type="Button" parent="Cooker" unique_id=2086131464]
@@ -310,7 +310,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_1p8mc")
 show_percentage = false
 
 [node name="ClientsManager" type="Node2D" parent="." unique_id=1078424615]
-position = Vector2(979, 212)
+position = Vector2(978, 178)
 script = ExtResource("8_trn2v")
 client_scene = ExtResource("9_03owx")
 
@@ -330,4 +330,6 @@ position = Vector2(-460, -10)
 [node name="Position4" type="Node2D" parent="ClientsManager" unique_id=2125195166]
 position = Vector2(-611, -10)
 
+[connection signal="pressed" from="TrashButton" to="." method="trash_button"]
+[connection signal="pressed" from="Plate/PlateButton" to="." method="_on_plate_button_pressed"]
 [connection signal="timeout" from="ClientsManager/SpawnTimer" to="ClientsManager" method="_on_spawn_timer_timeout"]

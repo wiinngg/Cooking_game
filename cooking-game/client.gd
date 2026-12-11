@@ -28,7 +28,7 @@ func serve(item):
 	if order == item:
 		get_parent().get_parent().free_spot(index)
 		get_parent().get_parent().get_parent().item_held = 'none'
-		get_parent().get_parent().get_parent().append_balnace(order)
+		get_parent().get_parent().get_parent().append_balance(order)
 		if not order == 'cola':
 			get_parent().get_parent().get_parent().reset_plate()
 		await get_tree().create_timer(1).timeout
@@ -47,7 +47,3 @@ func set_order(new_order):
 	
 	
 	
-
-
-func _on_texture_button_pressed() -> void:
-	pass # Replace with function body.

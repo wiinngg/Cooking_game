@@ -29,7 +29,7 @@ func on_cooker_pressed():
 	if cooker.burned:
 		cooker.reset()
 		return
-	if cooker.cooked and not plate.top_bund_added and plate.bottom_bun_added:
+	if cooker.cooked and not plate.top_bun_added and plate.bottom_bun_added:
 		on_ingredient_pressed('cooked_meat')
 		cooker.reset()
 		
@@ -38,7 +38,7 @@ func reset_plate() -> void:
 		for i in $Plate/burger.get_children():
 			i.queue_free()
 	plate.stack = []
-	plate.botton_bun_added = false
+	plate.bottom_bun_added = false
 	plate.meat_added = false
 	plate.top_bun_added = false
 	plate.top_bun_added = false
@@ -53,7 +53,7 @@ func _on_plate_button_pressed() -> void:
 func append_balance(type):
 	if type == 'cola':
 		balance += 2.99
-	elif type == 'humburger':
+	elif type == 'hamburger':
 		balance += 5.99
 	elif type == 'cheese_burger':
 		balance += 9.99
@@ -70,7 +70,7 @@ func append_balance(type):
 func remove_balance(type):
 	if type == 'cola': 
 		balance -= 0.99
-	elif type == 'humburger' or type == 'double_meat_burger':
+	elif type == 'hamburger' or type == 'cheese_burger':
 		balance -= 1.99
 	elif type == 'double_cheese_burger' or type == 'double_meat_burger':
 		balance -= 2.99
