@@ -4,11 +4,19 @@
 [ext_resource type="Texture2D" uid="uid://bcbh2ncegq8gb" path="res://backgrounds/work-station.png" id="2_lgr22"]
 [ext_resource type="Texture2D" uid="uid://d2s0cn5falp6i" path="res://backgrounds/tiles-background.png" id="3_trn2v"]
 [ext_resource type="Script" uid="uid://btxl1uxa2jlt1" path="res://plate.gd" id="4_03owx"]
+[ext_resource type="AudioStream" uid="uid://w0ict6e70sg7" path="res://audio/place-ingredient.ogg" id="4_sc1dx"]
 [ext_resource type="Script" uid="uid://d0e8ntmj0sbhn" path="res://cooker.gd" id="5_wkp8b"]
 [ext_resource type="Texture2D" uid="uid://c53vqtns1tkw4" path="res://ingredients/cola.png" id="6_20pc6"]
 [ext_resource type="Script" uid="uid://bsnmruts2hucm" path="res://cola_machine.gd" id="6_lgr22"]
+[ext_resource type="AudioStream" uid="uid://cbxja0pluipci" path="res://audio/meat-cooking.ogg" id="7_kjvhd"]
+[ext_resource type="AudioStream" uid="uid://bhyvmag16lfqr" path="res://audio/meat-burned.ogg" id="8_5tuhn"]
 [ext_resource type="Script" uid="uid://cn6wsyuefjgkp" path="res://clients_manager.gd" id="8_trn2v"]
 [ext_resource type="PackedScene" uid="uid://cu2pnfg5fkqlf" path="res://client.tscn" id="9_03owx"]
+[ext_resource type="AudioStream" uid="uid://xtaldmngllia" path="res://audio/cola-machine-filling.ogg" id="11_2gh4u"]
+[ext_resource type="AudioStream" uid="uid://hw2vek1vmngg" path="res://audio/money-appended.ogg" id="14_devvj"]
+[ext_resource type="AudioStream" uid="uid://ypt8i5ymfui5" path="res://audio/money-taken.ogg" id="15_3b0ty"]
+[ext_resource type="AudioStream" uid="uid://c5io0je3nneft" path="res://audio/trash.ogg" id="16_bg4s2"]
+[ext_resource type="AudioStream" uid="uid://b8de3r7f8nqi2" path="res://audio/music.ogg" id="17_hhcpw"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a0lra"]
 
@@ -81,6 +89,7 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
 [node name="Main" type="Node2D" unique_id=41430859]
+position = Vector2(4, 6)
 script = ExtResource("1_3dxm6")
 metadata/_edit_vertical_guides_ = [-218.0]
 
@@ -115,8 +124,10 @@ layer = -2
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=613928003]
 custom_minimum_size = Vector2(1024, 512)
-offset_right = 1024.0
-offset_bottom = 512.0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 1028.0
+offset_bottom = 518.0
 texture = ExtResource("3_trn2v")
 expand_mode = 1
 stretch_mode = 1
@@ -125,9 +136,10 @@ stretch_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -124.5
-offset_right = 124.5
-offset_bottom = 40.0
+offset_left = -128.5
+offset_top = 6.0
+offset_right = 136.5
+offset_bottom = 46.0
 grow_horizontal = 2
 
 [node name="balance" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=1268829412]
@@ -227,6 +239,10 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_5ahbj")
 theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_5ahbj")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_5ahbj")
 
+[node name="AudioSteamPlayer" type="AudioStreamPlayer" parent="IngredientsLayer" unique_id=823855900]
+stream = ExtResource("4_sc1dx")
+volume_db = -8.758
+
 [node name="Plate" type="Node2D" parent="." unique_id=1833108812]
 position = Vector2(484, 286)
 script = ExtResource("4_03owx")
@@ -255,7 +271,6 @@ position = Vector2(837, 316)
 script = ExtResource("5_wkp8b")
 
 [node name="Meat" type="Sprite2D" parent="Cooker" unique_id=681044048]
-scale = Vector2(0.4, 0.4)
 
 [node name="CookerButtom" type="Button" parent="Cooker" unique_id=2086131464]
 offset_left = -114.0
@@ -274,13 +289,20 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_o7ha3")
 theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_o7ha3")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_o7ha3")
 
+[node name="CookingSound" type="AudioStreamPlayer" parent="Cooker" unique_id=1670923276]
+stream = ExtResource("7_kjvhd")
+volume_db = -3.284
+
+[node name="BurnedSound" type="AudioStreamPlayer" parent="Cooker" unique_id=718234975]
+stream = ExtResource("8_5tuhn")
+volume_db = -3.284
+
 [node name="ColaMachine" type="Node2D" parent="." unique_id=478560689]
 position = Vector2(116, 221)
 script = ExtResource("6_lgr22")
 
 [node name="Cola" type="Sprite2D" parent="ColaMachine" unique_id=1808121782]
 position = Vector2(-2.3841858e-07, 8.999999)
-scale = Vector2(0.615, 0.615)
 texture = ExtResource("6_20pc6")
 
 [node name="MachineButton" type="Button" parent="ColaMachine" unique_id=1687175897]
@@ -309,8 +331,12 @@ theme_override_styles/background = SubResource("StyleBoxFlat_qt021")
 theme_override_styles/fill = SubResource("StyleBoxFlat_1p8mc")
 show_percentage = false
 
+[node name="ColaFilling" type="AudioStreamPlayer" parent="ColaMachine" unique_id=1985732919]
+stream = ExtResource("11_2gh4u")
+volume_db = -18.61
+
 [node name="ClientsManager" type="Node2D" parent="." unique_id=1078424615]
-position = Vector2(978, 178)
+position = Vector2(978, 179)
 script = ExtResource("8_trn2v")
 client_scene = ExtResource("9_03owx")
 
@@ -330,6 +356,73 @@ position = Vector2(-460, -10)
 [node name="Position4" type="Node2D" parent="ClientsManager" unique_id=2125195166]
 position = Vector2(-611, -10)
 
+[node name="HoldingLabel" type="Label" parent="." unique_id=1956218976]
+offset_left = 272.0
+offset_top = 218.0
+offset_right = 437.0
+offset_bottom = 289.0
+theme_override_font_sizes/font_size = 24
+text = "Holding: None
+"
+
+[node name="MenuLabel" type="Label" parent="." unique_id=1311080021]
+offset_left = 227.0
+offset_top = 480.0
+offset_right = 634.0
+offset_bottom = 633.0
+theme_override_font_sizes/font_size = 18
+text = "MENU
+Hamburger $5.99: bun, meat, bun
+Cheese Burger $9.99: bun, meat, cheese, bun
+Double Meat $13.99: bun, meat, meat, bun
+Double Cheese $14.99: bun, meat, meat, cheese, bun
+Cola $2.99: click the machine, wait, click again"
+
+[node name="ShiftTimer" type="Timer" parent="." unique_id=2091639119]
+wait_time = 120.0
+one_shot = true
+autostart = true
+
+[node name="ShiftOverLabel" type="Label" parent="." unique_id=1564657400]
+visible = false
+offset_left = 377.0
+offset_top = 153.0
+offset_right = 658.0
+offset_bottom = 220.0
+theme_override_font_sizes/font_size = 48
+text = "SHIFT OVER!"
+
+[node name="RestartButton" type="Button" parent="." unique_id=2110228235]
+process_mode = 3
+visible = false
+offset_left = 715.0
+offset_top = 437.0
+offset_right = 803.0
+offset_bottom = 468.0
+text = "Play Again"
+
+[node name="TimeLabel" type="Label" parent="." unique_id=1491251301]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="MoneyAppendedSound" type="AudioStreamPlayer" parent="." unique_id=808429393]
+stream = ExtResource("14_devvj")
+volume_db = -9.852
+
+[node name="MoneyRemovedSound" type="AudioStreamPlayer" parent="." unique_id=233250734]
+stream = ExtResource("15_3b0ty")
+volume_db = -9.852
+
+[node name="TrashSound" type="AudioStreamPlayer" parent="." unique_id=1379231261]
+stream = ExtResource("16_bg4s2")
+volume_db = -19.705
+
+[node name="MusicSteamSound" type="AudioStreamPlayer" parent="." unique_id=891587008]
+stream = ExtResource("17_hhcpw")
+volume_db = -8.758
+
 [connection signal="pressed" from="TrashButton" to="." method="trash_button"]
 [connection signal="pressed" from="Plate/PlateButton" to="." method="_on_plate_button_pressed"]
 [connection signal="timeout" from="ClientsManager/SpawnTimer" to="ClientsManager" method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="ShiftTimer" to="." method="_on_shift_timer_timeout"]
+[connection signal="pressed" from="RestartButton" to="." method="_on_restart_button_pressed"]

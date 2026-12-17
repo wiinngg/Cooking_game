@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bukjyhkomg0wc"]
+
+[ext_resource type="Script" uid="uid://bboghv0tnqf1m" path="res://title.gd" id="1_y7k74"]
+
+[node name="Title" type="Control" unique_id=1534987132]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y7k74")
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1546995459]
+layout_mode = 0
+offset_left = 440.0
+offset_top = 193.0
+offset_right = 742.0
+offset_bottom = 260.0
+theme_override_font_sizes/font_size = 48
+text = "Hells Kitchen"
+
+[node name="HowToLabel" type="Label" parent="." unique_id=1735582382]
+layout_mode = 0
+offset_left = 379.0
+offset_top = 313.0
+offset_right = 861.0
+offset_bottom = 440.0
+text = "HOW TO PLAY
+1. Build the burger the customer wants.
+2. Click the plate to pick it up.
+3. Click the customer to serve.
+Do not let the meat burn! Use the trash if you make a mistake."
+
+[node name="StartButton" type="Button" parent="." unique_id=526866401]
+layout_mode = 0
+offset_left = 495.0
+offset_top = 510.0
+offset_right = 695.0
+offset_bottom = 562.0
+text = "Start
+"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]

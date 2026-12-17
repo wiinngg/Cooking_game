@@ -11,11 +11,14 @@ func _ready():
 	$TextureButton.texture_pressed = $TextureButton.texture_normal
 	$TextureButton.texture_focused = $TextureButton.texture_normal
 	$VBoxContainer/Label.text = '...'
+	$OrderSound.play()
+	await $OrderSound.finished
 	$VBoxContainer/Label.text = order.replace("_", ' ')
 	var tween = create_tween()
 	tween.tween_property($VBoxContainer/ProgressBar, "value", 100, 25)
 	await get_tree().create_timer(25, 0).timeout
 	leaving = true
+	$AngrySound.play()
 	$VBoxContainer/ProgressBar.remove_theme_stylebox_override("fill")
 	$VBoxContainer/ProgressBar.add_theme_stylebox_override("fill", angry_progress_bar_style)
 	await get_tree().create_timer(1.64).timeout
@@ -33,6 +36,11 @@ func serve(item):
 			get_parent().get_parent().get_parent().reset_plate()
 		await get_tree().create_timer(1).timeout
 		queue_free()
+	elif item != 'none':
+		$ConfusedSound.play()
+		$VBoxContainer/Label.text = "Wrong order!"
+		await get_tree().create_timer(1).timeout
+		$VBoxContainer/Label.text = order.replace("_", " ")
 	
 func _on_client_pressed() -> void:
 	serve(get_parent().get_parent().get_parent().item_held)

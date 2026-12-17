@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Cooking game"
-run/main_scene="uid://bnut7foxgxjar"
+run/main_scene="uid://bukjyhkomg0wc"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

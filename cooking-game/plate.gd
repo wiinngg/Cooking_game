@@ -9,7 +9,7 @@ var top_bun_added := false
 
 var meat_counter = 0
 var has_cheese = false
-var plate_name = ''
+var plate_name = 'none'
 
 func add_ingredient(type:String):
 	if top_bun_added: return

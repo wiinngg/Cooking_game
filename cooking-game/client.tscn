@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://b3c3cpk1th4ri" path="res://client.gd" id="1_vsqxe"]
 [ext_resource type="Texture2D" uid="uid://s3ku7bwhv1xq" path="res://backgrounds/client1.png" id="2_1drpi"]
 [ext_resource type="StyleBox" uid="uid://bqph7ax6pwojc" path="res://resources/client-progress-bar-normal.tres" id="3_1drpi"]
+[ext_resource type="AudioStream" uid="uid://d3sm4ho2lpffy" path="res://audio/angry-customer.ogg" id="4_yl1qg"]
+[ext_resource type="AudioStream" uid="uid://c4p1vqen77os3" path="res://audio/customer-ordering.ogg" id="5_bk6gh"]
+[ext_resource type="AudioStream" uid="uid://dpbfgtwcxfrwu" path="res://audio/confused-client.ogg" id="6_a13fs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jjheo"]
 bg_color = Color(0.6156863, 0.6, 0.54509807, 1)
@@ -67,5 +70,17 @@ layout_mode = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_qt021")
 theme_override_styles/fill = ExtResource("3_1drpi")
 show_percentage = false
+
+[node name="AngrySound" type="AudioStreamPlayer" parent="." unique_id=512212745]
+stream = ExtResource("4_yl1qg")
+volume_db = 3.284
+
+[node name="OrderSound" type="AudioStreamPlayer" parent="." unique_id=486814934]
+stream = ExtResource("5_bk6gh")
+volume_db = -6.568
+
+[node name="ConfusedSound" type="AudioStreamPlayer" parent="." unique_id=2030627027]
+stream = ExtResource("6_a13fs")
+volume_db = -12.189
 
 [connection signal="pressed" from="TextureButton" to="." method="_on_client_pressed"]

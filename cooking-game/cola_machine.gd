@@ -21,6 +21,7 @@ func on_cola_machine_pressed():
 	if is_busy:
 		return
 	$Cola.texture = drink_cup_texture
+	$ColaFilling.play()
 	is_busy = true
 	filled = false
 	$ProgressBar.value = 0

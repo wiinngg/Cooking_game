@@ -8,6 +8,7 @@ var balance = 0
 var total_burgers_sold = 0
 
 func _ready():
+	AudioServer.set_bus_volume_db(0, -32)
 	$CanvasLayer/HBoxContainer/burgers_sold.text = ' Total burgers sold: ' + str(total_burgers_sold) + " "
 	$CanvasLayer/HBoxContainer/balance.text = ' Balance: ' + str(balance) + "$ "
 	$IngredientsLayer/TomatoButton.pressed.connect(func(): on_ingredient_pressed('tomato'))
@@ -23,6 +24,7 @@ func on_ingredient_pressed(name: String):
 		if not cooker.is_busy:
 			cooker.start_cooking()
 		return
+	$IngredientsLayer/AudioSteamPlayer.play()
 	plate.add_ingredient(name)
 	
 func on_cooker_pressed():
@@ -47,7 +49,7 @@ func reset_plate() -> void:
 	plate.meat_counter = 0
 	
 func _on_plate_button_pressed() -> void:
-	if item_held == 'none':
+	if item_held == 'none' and plate.top_bun_added:
 		item_held = $Plate.plate_name
 		
 func append_balance(type):
@@ -65,6 +67,7 @@ func append_balance(type):
 		total_burgers_sold += 1
 	$CanvasLayer/HBoxContainer/burgers_sold.text = ' Total burgers sold: ' + str(total_burgers_sold) + " "
 	$CanvasLayer/HBoxContainer/balance.text = ' Balnce: ' + str(balance) + "$ "
+	$MoneyAppendedSound.play()
 	save_setting()
 	
 func remove_balance(type):
@@ -75,9 +78,11 @@ func remove_balance(type):
 	elif type == 'double_cheese_burger' or type == 'double_meat_burger':
 		balance -= 2.99
 	$CanvasLayer/HBoxContainer/balance.text = 'Balance: ' + str(balance) + "$ "
+	$MoneyRemovedSound.play()
 	save_setting()
 	
 func trash_button() -> void:
+	$TrashSound.play()
 	if not item_held == 'cola' and not item_held == 'none':
 		reset_plate()
 	item_held = 'none'
@@ -113,7 +118,21 @@ func save_setting():
 	file.store_var(data)
 	file.close()
 	
+func _process(delta):
+	$HoldingLabel.text = "Holding: " + item_held.replace("_", " ")
+	$TimeLabel.text = "Time: " + str(int($ShiftTimer.time_left))
 	
 	
 		
 		 
+
+
+func _on_shift_timer_timeout() -> void:
+	$ShiftOverLabel.text = "SHIFT OVER!\nBalance: $" + str(snapped(balance, 0.01)) + "\nBurgers sold: " + str(total_burgers_sold)
+	$ShiftOverLabel.show()
+	$RestartButton.show()
+	get_tree().paused = true
+
+func _on_restart_button_pressed() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
